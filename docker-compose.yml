@@ -3,7 +3,7 @@ version: "3.8"
 services:
   mysql:
     image: mysql:8.0
-    container_name: mysql-local-tp1
+    container_name: mysql-local
     environment:
       MYSQL_ROOT_PASSWORD: root
       MYSQL_DATABASE: testdb
@@ -16,7 +16,7 @@ services:
 
   phpmyadmin:
     image: phpmyadmin/phpmyadmin
-    container_name: phpmyadmin-local-tp1
+    container_name: phpmyadmin-local
     environment:
       PMA_HOST: mysql
       PMA_PORT: 3306
