@@ -3,6 +3,9 @@ package domain;
 import jakarta.persistence.*;
 
 @Inheritance(strategy = InheritanceType.SINGLE_TABLE)
+@NamedQueries({
+        @NamedQuery(name = "Kahoot.findById", query = "SELECT k FROM Kahoot k WHERE k.id = :id")
+})
 @Entity
 public abstract class Kahoot {
 
@@ -34,5 +37,9 @@ public abstract class Kahoot {
 
     public void setOwner(User owner) {
         this.owner = owner;
+    }
+
+    public String toString(){
+        return "Kahoot ID: " + id + ", Owner: " + (owner != null ? owner.getId() : "No Owner");
     }
 }

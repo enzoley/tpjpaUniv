@@ -2,6 +2,7 @@ package jpa;
 import java.util.ArrayList;
 import java.util.List;
 
+import DAO.KahootDAO;
 import domain.*;
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.EntityTransaction;
@@ -15,20 +16,36 @@ public class JpaTest {
      */
     public static void main(String[] args) {
         EntityManager manager = EntityManagerHelper.getEntityManager();
-        JpaTest test = new JpaTest(manager);
         EntityTransaction tx = manager.getTransaction();
-        tx.begin();
+
         try {
+            tx.begin();
+            JpaTest test = new JpaTest(manager);
             test.createEmployees();
+            tx.commit();
+
+            //test.listEmployees();
+
+            KahootDAO kdao = new KahootDAO(manager);
+            List<Kahoot> kahoots = kdao.findAll();
+            for (Kahoot k : kahoots) {
+                System.out.println("Kahoot : " + k);
+            }
+
+            System.out.println("Kahoot numéro 1 : " + kdao.findById(1L));
+
+            System.out.println("Kahoot owner 1 : " + kdao.findByOwnerId(1L));
+
+            System.out.println(".. done");
         } catch (Exception e) {
+            if (tx != null && tx.isActive()) {
+                tx.rollback();
+            }
             e.printStackTrace();
         }
-        tx.commit();
-        test.listEmployees();
-        manager.close();
-        EntityManagerHelper.closeEntityManagerFactory();
-        System.out.println(".. done");
     }
+
+
     private void createEmployees() {
         int numOfEmployees = manager.createQuery("Select a From User a", User.class).getResultList().size();
         if (numOfEmployees == 0) {
