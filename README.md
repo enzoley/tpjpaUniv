@@ -81,14 +81,15 @@ classDiagram
         + Eleve
     }
 
-    Classement --> User : ManyToOne
-    Kahoot --> User : ManyToOne (owner)
-    Quiz --> QR : ManyToMany
-    Sondage --> User : ManyToMany (participants)
+    Classement "0..*" --> "1" User : participant
+    Kahoot "0..*" --> "1" User : owner
+    Quiz "0..*" --> "0..*" QR : has
+    Sondage "0..*" --> "0..*" User : participants
+    Session "1" --> "0..*" Classement : scores
+    Session "0..*" --> "1" Quiz : has
+    User "0..*" --> "1" TypeU : is
     Quiz --|> Kahoot
     Sondage --|> Kahoot
-    Session --> Classement : OneToMany (participants)
-    Session --> Quiz : ManyToOne
 ```
 # Auteurs
 - [Enzo Leroyer](https://gitlab2.istic.univ-rennes1.fr/eleroyer)
