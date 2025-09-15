@@ -22,6 +22,7 @@ public class JpaTest {
             tx.begin();
             JpaTest test = new JpaTest(manager);
             test.createEmployees();
+            test.createDepartment();
             tx.commit();
 
             //test.listEmployees();
@@ -78,6 +79,30 @@ public class JpaTest {
         System.out.println("num of employess:" + resultList.size());
         for (User next : resultList) {
             System.out.println("next employee: " + next);
+        }
+    }
+
+    private void createDepartment() {
+        String[] departmentNames = {"Informatique", "Marketing", "Ressources Humaines", "Finance", "Recherche & Développement"};
+        String[] employeeNames = {
+                "Alice", "Bob", "Charlie", "David", "Eve", "Frank",
+                "Grace", "Hank", "Ivy", "Jack", "Karen", "Leo",
+                "Mia", "Nina", "Oscar", "Paula", "Quentin", "Rachel",
+                "Steve", "Tina", "Ursula", "Victor", "Wendy", "Xavier",
+                "Yvonne", "Zack", "Amy", "Brian", "Cathy", "Derek"
+        };
+
+        for (int i = 0; i < 5; i++) {
+            Department dept = new Department(departmentNames[i]);
+            manager.persist(dept);
+
+            for (int j = 0; j < 6; j++) {
+                int employeeIndex = i * 6 + j;
+                Employee emp = new Employee(employeeNames[employeeIndex]);
+                emp.setDepartment(dept);
+                dept.getEmployees().add(emp);
+                manager.persist(emp);
+            }
         }
     }
 }
