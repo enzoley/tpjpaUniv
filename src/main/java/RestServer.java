@@ -25,6 +25,7 @@ public class RestServer {
 
         );
 
-        logger.info("JAX-RS based micro-service running!");
+        logger.info("JAX-RS based micro-service running on http://localhost:8060/openapi.json");
+        logger.info("Swagger UI available at http://localhost:8060/api/index.html");
     }
 }
