@@ -2,6 +2,7 @@ package DAO;
 
 import domain.Kahoot;
 import jakarta.persistence.EntityManager;
+import jakarta.persistence.EntityTransaction;
 import jakarta.persistence.TypedQuery;
 import jakarta.persistence.criteria.CriteriaBuilder;
 import jakarta.persistence.criteria.CriteriaQuery;
@@ -20,14 +21,14 @@ public class KahootDAO {
         manager.persist(kahoot);
     }
 
-    public List<Kahoot> findAll(){
+    public List<Kahoot> findAll() {
         return manager.createQuery("SELECT k FROM Kahoot k", domain.Kahoot.class).getResultList();
     }
 
     public List<domain.Kahoot> findById(Long id) {
         return manager.createNamedQuery("Kahoot.findById", domain.Kahoot.class)
-                      .setParameter("id", id)
-                      .getResultList();
+                .setParameter("id", id)
+                .getResultList();
     }
 
     public List<domain.Kahoot> findByOwnerId(Long ownerId) {
