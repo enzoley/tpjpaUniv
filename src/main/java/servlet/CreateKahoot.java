@@ -27,7 +27,14 @@ public class CreateKahoot extends HttpServlet {
         resp.setContentType("text/html; charset=UTF-8");
 
         try (PrintWriter out = resp.getWriter()) {
-            out.println("<html><body>");
+            out.println("<html>");
+            out.println("<head>");
+            out.println("<meta charset=\"UTF-8\">");
+            out.println("<link rel=\"stylesheet\" href=\"styleMesKahoot.css\">");
+            out.println("<title>Création Kahoot</title>");
+            out.println("</head>");
+            out.println("<body>");
+            out.println("<div class='container'>");
             EntityManager manager = EntityManagerHelper.getEntityManager();
             KahootDAO kdao = new KahootDAO(manager);
             String ownerId = req.getParameter("ownerId");
@@ -83,9 +90,9 @@ public class CreateKahoot extends HttpServlet {
                     tx.begin();
                     kdao.create(quiz);
                     tx.commit();
-                    out.println("<h3>Kahoot créé avec succès !</h3>");
+                    out.println("<p class='success'>Kahoot créé avec succès !</p>");
                 } else {
-                    out.println("<h3>Propriétaire non trouvé !</h3>");
+                    out.println("<p class='error'>Propriétaire non trouvé !</p>");
                 }
             } else if ("Sondage".equals(type)) {
                 ArrayList<String> questions = new ArrayList<>();
@@ -115,12 +122,16 @@ public class CreateKahoot extends HttpServlet {
                     tx.begin();
                     kdao.create(sondage);
                     tx.commit();
-                    out.println("<h3>Kahoot créé avec succès !</h3>");
+                    out.println("<p class='success'>Kahoot créé avec succès !</p>");
                 } else {
-                    out.println("<h3>Propriétaire non trouvé !</h3>");
+                    out.println("<p class='error'>Propriétaire non trouvé !</p>");
                 }
             }
-            out.println("</body></html>");
+
+            out.println("<a href=\"index.html\" class=\"btn\">Retour à l'accueil</a>");
+            out.println("</div>");
+            out.println("</body>");
+            out.println("</html>");
         }
 
     }

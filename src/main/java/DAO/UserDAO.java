@@ -15,8 +15,12 @@ public class UserDAO {
     }
 
     public domain.User findById(Long id) {
-        return manager.createNamedQuery("User.findById", User.class)
-                .setParameter("id", id).getSingleResult();
+        try {
+            return manager.createNamedQuery("User.findById", User.class)
+                    .setParameter("id", id).getSingleResult();
+        } catch (Exception e) {
+            return null;
+        }
     }
 
 }

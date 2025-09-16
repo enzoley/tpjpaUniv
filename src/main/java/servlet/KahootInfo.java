@@ -14,7 +14,7 @@ import jakarta.servlet.http.HttpServletResponse;
 import jpa.EntityManagerHelper;
 import DAO.KahootDAO;
 
-@WebServlet(name = "kahootinfo", urlPatterns = { "/KahootInfo" })
+@WebServlet(name = "kahootinfo", urlPatterns = {"/KahootInfo"})
 public class KahootInfo extends HttpServlet {
     private static final long serialVersionUID = 1L;
 
@@ -26,6 +26,11 @@ public class KahootInfo extends HttpServlet {
 
         try (PrintWriter out = response.getWriter()) {
             out.println("<html>");
+            out.println("<head>");
+            out.println("<meta charset=\"UTF-8\">");
+            out.println("<link rel=\"stylesheet\" href=\"styleRecKahoot.css\">");
+            out.println("<title>Rechercher un Kahoot</title>");
+            out.println("</head>");
             out.println("<body>");
             out.println("<FORM Method=\"POST\" Action=\"/KahootInfos\">");
             out.println("Id Owner : <INPUT type=\"text\" size=\"20\" name=\"owner\"><BR>");

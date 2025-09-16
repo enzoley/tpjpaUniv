@@ -28,15 +28,17 @@ public class KahootInfos extends HttpServlet {
         String kahootParam = req.getParameter("kahoot");
 
         try (PrintWriter out = resp.getWriter()) {
-            out.println("<html><body>");
+            out.println("<html>");
+            out.println("<head>");
+            out.println("<meta charset=\"UTF-8\">");
+            out.println("<link rel=\"stylesheet\" href=\"styleRenKahoot.css\">");
+            out.println("<title>Résultat Kahoot</title>");
+            out.println("</head>");
+            out.println("<body>");
+            out.println("<div class='container'>");
 
-            if (ownerParam == null || ownerParam.isEmpty()) {
-                ownerParam = "-1";
-            }
-            if (kahootParam == null || kahootParam.isEmpty()) {
-                kahootParam = "-1";
-            }
-
+            if (ownerParam == null || ownerParam.isEmpty()) ownerParam = "-1";
+            if (kahootParam == null || kahootParam.isEmpty()) kahootParam = "-1";
 
             try {
                 long ownerId = Long.parseLong(ownerParam);
@@ -45,24 +47,25 @@ public class KahootInfos extends HttpServlet {
                 EntityManager manager = EntityManagerHelper.getEntityManager();
                 KahootDAO kdao = new KahootDAO(manager);
 
-                // Récupération par ID
                 List<Kahoot> kahootsById = kdao.findById(kahootId);
                 Kahoot k1 = kahootsById.isEmpty() ? null : kahootsById.get(0);
 
-                // Récupération par Owner ID
                 List<Kahoot> kahootsByOwner = kdao.findByOwnerId(ownerId);
                 Kahoot k2 = kahootsByOwner.isEmpty() ? null : kahootsByOwner.get(0);
 
                 out.println("<h3>Kahoot by Id :</h3>");
-                out.println(k1 != null ? k1 : "Aucun kahoot trouvé pour cet ID.");
+                out.println("<p class='result'>" + (k1 != null ? k1 : "Aucun kahoot trouvé pour cet ID.") + "</p>");
 
                 out.println("<h3>Kahoot by Owner Id :</h3>");
-                out.println(k2 != null ? k2 : "Aucun kahoot trouvé pour cet Owner ID.");
+                out.println("<p class='result'>" + (k2 != null ? k2 : "Aucun kahoot trouvé pour cet Owner ID.") + "</p>");
 
             } catch (NumberFormatException e) {
-                out.println("Invalid input. Please enter valid numeric IDs.");
+                out.println("<p class='error'>Invalid input. Please enter valid numeric IDs.</p>");
             }
-            out.println("</body></html>");
+
+            out.println("</div>");
+            out.println("</body>");
+            out.println("</html>");
         }
     }
 }
