@@ -42,3 +42,20 @@ p, .result {
     color: #d32f2f;
     font-weight: bold;
 }
+
+/* Bouton Retour à l'accueil */
+a.btn {
+    display: inline-block;
+    text-decoration: none;
+    color: white;
+    background-color: #4CAF50;
+    padding: 12px 24px;
+    border-radius: 8px;
+    font-weight: bold;
+    margin-top: 20px;
+    transition: background-color 0.3s ease;
+}
+
+a.btn:hover {
+    background-color: #45a049;
+}

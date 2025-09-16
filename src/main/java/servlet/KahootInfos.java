@@ -62,7 +62,7 @@ public class KahootInfos extends HttpServlet {
             } catch (NumberFormatException e) {
                 out.println("<p class='error'>Invalid input. Please enter valid numeric IDs.</p>");
             }
-
+            out.println("<a href=\"index.html\" class=\"btn\">Retour à l'accueil</a>");
             out.println("</div>");
             out.println("</body>");
             out.println("</html>");
