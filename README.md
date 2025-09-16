@@ -1,10 +1,14 @@
-# TP JPA : à la découverte de JPA
+# TP Kahoot
 
 ## Objectifs
-- Comprendre les mécanismes de JPA
-- Réaliser une application en utilisant JPA en se plaçant dans un cadre classique de développement sans serveur d’application au départ. 
+- Comprendre le fonctionnement et les mécanismes de **JPA (Java Persistence API)**.  
+- Développer une application utilisant **JPA**, dans un cadre classique de développement sans serveur d’application initial.  
+- Comprendre les principes et le fonctionnement des **Servlets** en Java.  
+- Créer une application web combinant **JPA et les Servlets** pour gérer la persistance et la logique métier.  
+- Comprendre les concepts fondamentaux d’une **architecture REST** et la manière de concevoir des services RESTful.  
+- Identifier les avantages et bénéfices d’un **framework comme Jersey** pour simplifier le développement de services RESTful.
 
-# Sujet
+## Sujet
 Kahoot! est une plateforme d'apprentissage en ligne qui permet de créer et de jouer à des quiz interactifs. Elle est souvent utilisée dans des contextes éducatifs, comme des écoles, des universités, mais aussi dans des environnements professionnels pour des formations ou des sessions de team building. Voici comment Kahoot! fonctionne :
 - Création de Quiz : Les utilisateurs (enseignants, formateurs, etc.) peuvent créer des quiz,
 sondages, ou autres types d'activités interactives appelées « kahoots ».
@@ -18,16 +22,43 @@ scores des participants, rendant l'expérience compétitive et engageante.
 
 Kahoot! est apprécié pour sa capacité à rendre l'apprentissage amusant et interactif, en créant un
 environnement ludique pour les utilisateurs.
-On souhaite développer un clone de cette application de quizz en tout cas se concentrer sur la partie
+On souhaite développer un clone de cette application de quiz en tout cas se concentrer sur la partie
 backend d’une telle application.
-Un utilisateur souhaitant créer des quizz pourra aussi se créer un compte, se loguer et consulter la
-liste des quizzs, les réponses...
+Un utilisateur souhaitant créer des quiz pourra aussi se créer un compte, se loguer et consulter la
+liste des quiz, les réponses...
 
-# Utilisation
-1. Lancer le docker-compose
-2. Lancer JpaTest.java
+## Utilisation
+### 1. Lancer Docker
+- **Windows / Mac** : Ouvrez Docker Desktop.  
+- **Linux** : 
+```bash
+sudo systemctl status docker
+```
 
-# Model
+### 2. Démarrer les services Docker
+L'application utilise **MySQL** et **phpMyAdmin** via Docker. Pour lancer les services :
+```bash
+docker-compose up -d
+```
+Vérifiez que les conteneurs fonctionnent correctement :
+```bash
+docker-compose ps
+```
+
+### 3. Accéder à la base de données
+Ouvrez phpMyAdmin : [http://localhost:8080/](http://localhost:8080/)
+   - Utilisateur : `testuser`
+   - Mot de passe : `testpass`
+
+### 4. Lancer l’application web avec Jetty
+Pour exécuter le fichier `pom.xml` :
+```bash
+jetty:run -f pom.xml
+```
+### 5. Accéder au Kahoot
+Pour tester la partie Kahoot de l’application : [http://localhost:8070/](http://localhost:8070/)
+
+## Model
 ```mermaid
 classDiagram
     class User {
@@ -91,6 +122,6 @@ classDiagram
     Quiz --|> Kahoot
     Sondage --|> Kahoot
 ```
-# Auteurs
+## Auteurs
 - [Enzo Leroyer](https://gitlab2.istic.univ-rennes1.fr/eleroyer)
 - [Arthur Morand](https://gitlab2.istic.univ-rennes1.fr/amorand)
