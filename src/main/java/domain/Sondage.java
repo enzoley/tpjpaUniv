@@ -2,22 +2,23 @@ package domain;
 
 import jakarta.persistence.*;
 
+import java.util.ArrayList;
 import java.util.List;
 
 @Inheritance(strategy = InheritanceType.SINGLE_TABLE)
 @Entity
-public class Sondage extends Kahoot{
+public class Sondage extends Kahoot {
 
     @ElementCollection
     private List<String> questions;
 
     @ElementCollection
-    private List<List<String>> answers;
+    private List<ArrayList<String>> answers;
 
     @ManyToMany
     private List<User> participants;
 
-    public Sondage(User owner, List<String> questions, List<List<String>> answers, List<User> participants) {
+    public Sondage(User owner, List<String> questions, List<ArrayList<String>> answers, List<User> participants) {
         super(owner);
         this.questions = questions;
         this.answers = answers;
@@ -36,11 +37,11 @@ public class Sondage extends Kahoot{
         this.questions = questions;
     }
 
-    public List<List<String>> getAnswers() {
+    public List<ArrayList<String>> getAnswers() {
         return answers;
     }
 
-    public void setAnswers(List<List<String>> answers) {
+    public void setAnswers(List<ArrayList<String>> answers) {
         this.answers = answers;
     }
 

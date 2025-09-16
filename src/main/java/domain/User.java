@@ -5,6 +5,9 @@ import jakarta.persistence.*;
 import java.util.List;
 
 @Entity
+@NamedQueries({
+        @NamedQuery(name = "User.findById", query = "SELECT u FROM User u WHERE u.id = :id")
+})
 public class User {
 
     @Id
