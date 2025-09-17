@@ -7,6 +7,9 @@ import java.util.List;
 
 @Entity
 @JsonIgnoreProperties({"hibernateLazyInitializer", "handler"})
+@NamedQueries({
+        @NamedQuery(name = "User.findById", query = "SELECT u FROM User u WHERE u.id = :id")
+})
 public class User {
 
     @Id
