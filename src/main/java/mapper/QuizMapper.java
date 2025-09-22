@@ -22,7 +22,7 @@ public class QuizMapper {
                 QR qr = new QR();
                 qr.setQuestion(qrDTO.getQuestion());
                 qr.setAnswers(qrDTO.getAnswers());
-                qr.setCorrectAnswerIndex(Integer.parseInt(qrDTO.getCorrectAnswerIndex()));
+                qr.setCorrectAnswerIndex(qrDTO.getCorrectAnswerIndex());
                 qrs.add(qr);
             }
         }
@@ -37,13 +37,13 @@ public class QuizMapper {
                 QRDTO qrDTO = new QRDTO(
                         qr.getQuestion(),
                         qr.getAnswers(),
-                        String.valueOf(qr.getCorrectAnswerIndex())
+                        qr.getCorrectAnswerIndex()
                 );
                 qrs.add(qrDTO);
             }
         }
         return new QuizResponseDTO(
-                quiz.getId() != null ? quiz.getId().toString() : null,
+                quiz.getId() != null ? quiz.getId() : null,
                 UserMapper.toDTO(quiz.getOwner()),
                 qrs
         );

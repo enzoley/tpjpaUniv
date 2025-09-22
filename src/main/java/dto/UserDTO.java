@@ -3,23 +3,23 @@ package dto;
 import domain.TypeU;
 
 public class UserDTO {
-    private String id;
+    private Long id;
     private String name;
-    private String type;
+    private TypeU type;
 
     public UserDTO() {}
 
-    public UserDTO(String id, String name, String type) {
+    public UserDTO(Long id, String name, TypeU type) {
         this.id = id;
         this.name = name;
         this.type = type;
     }
 
-    public String getId() {
+    public Long getId() {
         return id;
     }
 
-    public void setId(String id) {
+    public void setId(Long id) {
         this.id = id;
     }
 
@@ -31,12 +31,12 @@ public class UserDTO {
         this.name = name;
     }
 
-    public String getType() {
+    public TypeU getType() {
         return type;
     }
 
     public void setType(TypeU type) {
-        this.type = type.toString();
+        this.type = type;
     }
 }
 

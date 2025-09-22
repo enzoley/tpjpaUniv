@@ -10,7 +10,7 @@ public class KahootMapper {
     public static KahootDTO toDTO(Kahoot kahoot) {
         if (kahoot == null) return null;
         return new KahootDTO(
-                kahoot.getId() != null ? kahoot.getId().toString() : null,
+                kahoot.getId() != null ? kahoot.getId() : null,
                 UserMapper.toDTO(kahoot.getOwner())
         );
     }

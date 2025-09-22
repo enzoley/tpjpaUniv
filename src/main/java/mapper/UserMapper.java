@@ -11,9 +11,9 @@ public class UserMapper {
     public static UserDTO toDTO(User user) {
         if (user == null) return null;
         return new UserDTO(
-                user.getId() != null ? user.getId().toString() : null,
+                user.getId() != null ? user.getId() : null,
                 user.getName(),
-                user.getType() != null ? user.getType().name() : null
+                user.getType() != null ? user.getType() : null
         );
     }
 }

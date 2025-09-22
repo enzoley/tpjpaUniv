@@ -3,20 +3,20 @@ package dto;
 import java.util.List;
 
 public class QuizResponseDTO {
-    private String id;
+    private Long id;
     private UserDTO owner;
     private List<QRDTO> qrs;
 
     public QuizResponseDTO() {}
 
-    public QuizResponseDTO(String id, UserDTO owner, List<QRDTO> qrs) {
+    public QuizResponseDTO(Long id, UserDTO owner, List<QRDTO> qrs) {
         this.id = id;
         this.owner = owner;
         this.qrs = qrs;
     }
 
-    public String getId() { return id; }
-    public void setId(String id) { this.id = id; }
+    public Long getId() { return id; }
+    public void setId(Long id) { this.id = id; }
 
     public UserDTO getOwner() { return owner; }
     public void setOwner(UserDTO owner) { this.owner = owner; }

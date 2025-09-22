@@ -107,7 +107,7 @@ public class KahootResource {
 
         try {
             UserDAO udao = new UserDAO(manager);
-            User owner = udao.findById(Long.parseLong(dto.getOwnerId()));
+            User owner = udao.findById(dto.getOwnerId());
             if (owner == null) {
                 return Response.status(Response.Status.NOT_FOUND).entity("Owner non trouvé").build();
             }

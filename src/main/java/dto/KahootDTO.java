@@ -1,20 +1,20 @@
 package dto;
 
 public class KahootDTO {
-    private String id;
+    private Long id;
     private UserDTO owner;
 
     public KahootDTO() {}
 
-    public KahootDTO(String id, UserDTO owner) {
+    public KahootDTO(Long id, UserDTO owner) {
         this.id = id;
         this.owner = owner;
     }
 
-    public String getId() {
+    public Long getId() {
         return id;
     }
-    public void setId(String id) {
+    public void setId(Long id) {
         this.id = id;
     }
 }
