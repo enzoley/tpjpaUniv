@@ -1,13 +1,14 @@
 package rest;
 
-import DAO.KahootDAO;
-import DAO.UserDAO;
+import dao.KahootDAO;
+import dao.UserDAO;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import domain.Kahoot;
 import domain.QR;
 import domain.Quiz;
 import domain.User;
+import dto.QuizCreateDTO;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.media.Content;
 import io.swagger.v3.oas.annotations.media.Schema;
@@ -17,10 +18,11 @@ import jakarta.persistence.EntityManager;
 import jakarta.persistence.EntityManagerFactory;
 import jakarta.persistence.EntityTransaction;
 import jakarta.persistence.Persistence;
-import jakarta.transaction.Transactional;
 import jakarta.ws.rs.*;
 import jakarta.ws.rs.core.MediaType;
 import jakarta.ws.rs.core.Response;
+import mapper.KahootMapper;
+import mapper.QuizMapper;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -55,7 +57,7 @@ public class KahootResource {
             if (kahootsById.isEmpty()) {
                 return Response.status(Response.Status.NOT_FOUND).entity("Kahoot non trouvé").build();
             }
-            return Response.ok(kahootsById.get(0)).build();
+            return Response.ok(KahootMapper.toDTO(kahootsById.get(0))).build();
         } finally {
             manager.close();
         }
@@ -80,7 +82,7 @@ public class KahootResource {
             if (kahootsByOwnerId.isEmpty()) {
                 return Response.status(Response.Status.NOT_FOUND).entity("Aucun Kahoot trouvé pour cet utilisateur").build();
             }
-            return Response.ok(kahootsByOwnerId.get(0)).build();
+            return Response.ok(KahootMapper.toDTO(kahootsByOwnerId.get(0))).build();
         } finally {
             manager.close();
         }
@@ -98,51 +100,30 @@ public class KahootResource {
                     @ApiResponse(responseCode = "400", description = "Erreur dans les données fournies")
             }
     )
-    public Response createQuiz(String body) {
+
+    public Response createQuiz(QuizCreateDTO dto) {
         EntityManager manager = getManager();
         EntityTransaction tx = manager.getTransaction();
 
         try {
-            ObjectMapper mapper = new ObjectMapper();
-            JsonNode root = mapper.readTree(body);
-
-            long ownerId = root.get("ownerId").asLong();
             UserDAO udao = new UserDAO(manager);
-            User owner = udao.findById(ownerId);
+            User owner = udao.findById(Long.parseLong(dto.getOwnerId()));
             if (owner == null) {
                 return Response.status(Response.Status.NOT_FOUND).entity("Owner non trouvé").build();
             }
 
-            List<QR> qrs = new ArrayList<>();
-            if (root.has("qrs")) {
-                for (JsonNode qrNode : root.get("qrs")) {
-                    String question = qrNode.get("question").asText();
-                    List<String> reponses = new ArrayList<>();
-                    if (qrNode.has("answers")) {
-                        for (JsonNode repNode : qrNode.get("answers")) {
-                            reponses.add(repNode.asText());
-                        }
-                    }
-                    int correctIndex = qrNode.has("correctAnswerIndex") ? qrNode.get("correctAnswerIndex").asInt() : 0;
-                    QR qr = new QR();
-                    qr.setQuestion(question);
-                    qr.setAnswers(reponses);
-                    qr.setCorrectAnswerIndex(correctIndex);
-                    qrs.add(qr);
-                }
-            }
-
-            Quiz quiz = new Quiz(owner, qrs);
+            Quiz quiz = QuizMapper.toEntity(dto, owner);
 
             tx.begin();
             manager.persist(quiz);
             tx.commit();
 
-            return Response.ok(quiz).build();
+            return Response.ok(QuizMapper.toDTO(quiz)).build();
+
         } catch (Exception e) {
             if (tx.isActive()) tx.rollback();
             e.printStackTrace();
-            return Response.status(Response.Status.BAD_REQUEST).entity("Erreur de parsing").build();
+            return Response.status(Response.Status.BAD_REQUEST).entity("Erreur lors de la création du quiz").build();
         } finally {
             manager.close();
         }

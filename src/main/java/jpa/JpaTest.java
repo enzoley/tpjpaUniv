@@ -2,7 +2,7 @@ package jpa;
 import java.util.ArrayList;
 import java.util.List;
 
-import DAO.KahootDAO;
+import dao.KahootDAO;
 import domain.*;
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.EntityTransaction;

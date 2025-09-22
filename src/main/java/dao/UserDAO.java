@@ -1,4 +1,4 @@
-package DAO;
+package dao;
 
 import domain.User;
 import jakarta.persistence.EntityManager;
