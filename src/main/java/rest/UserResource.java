@@ -174,7 +174,7 @@ public class UserResource {
     @Operation(summary = "Supprimer un utilisateur",
     description = "Supprime un utilisateur existant.",
     responses = {
-            @ApiResponse(responseCode = "204", description = "Utilisateur supprimé"),
+            @ApiResponse(responseCode = "200", description = "Utilisateur supprimé"),
             @ApiResponse(responseCode = "400", description = "Requête invalide"),
             @ApiResponse(responseCode = "404", description = "Ressource non trouvée"),
             @ApiResponse(responseCode = "500", description = "Erreur serveur")
