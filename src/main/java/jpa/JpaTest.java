@@ -2,7 +2,6 @@ package jpa;
 import java.util.ArrayList;
 import java.util.List;
 
-import dao.KahootDAO;
 import domain.*;
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.EntityTransaction;
@@ -26,18 +25,6 @@ public class JpaTest {
             tx.commit();
 
             //test.listEmployees();
-
-            KahootDAO kdao = new KahootDAO(manager);
-            List<Kahoot> kahoots = kdao.findAll();
-            for (Kahoot k : kahoots) {
-                System.out.println("Kahoot : " + k);
-            }
-
-            System.out.println("Kahoot numéro 1 : " + kdao.findById(1L));
-
-            System.out.println("Kahoot owner 1 : " + kdao.findByOwnerId(1L));
-
-            System.out.println(".. done");
         } catch (Exception e) {
             if (tx != null && tx.isActive()) {
                 tx.rollback();

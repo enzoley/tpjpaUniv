@@ -1,19 +1,13 @@
 package mapper;
 
 import domain.User;
-import dto.UserDTO;
+import dto.UserResponseDto;
+import org.mapstruct.Mapper;
 
-public class UserMapper {
+@Mapper
+public interface UserMapper {
 
-    private UserMapper() {}
+    UserMapper INSTANCE = org.mapstruct.factory.Mappers.getMapper(UserMapper.class);
 
-    // Conversion User (entité JPA) → UserDTO (API)
-    public static UserDTO toDTO(User user) {
-        if (user == null) return null;
-        return new UserDTO(
-                user.getId() != null ? user.getId() : null,
-                user.getName(),
-                user.getType() != null ? user.getType() : null
-        );
-    }
+    UserResponseDto toDto(User user);
 }

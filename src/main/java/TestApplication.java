@@ -21,8 +21,8 @@ import java.util.Set;
 import io.swagger.v3.jaxrs2.integration.resources.OpenApiResource;
 import jakarta.ws.rs.ApplicationPath;
 import jakarta.ws.rs.core.Application;
-import rest.KahootResource;
 import rest.SwaggerResource;
+import rest.UserResource;
 
 @ApplicationPath("/")
 public class TestApplication extends Application {
@@ -33,8 +33,8 @@ public class TestApplication extends Application {
 
         final Set<Class<?>> resources = new HashSet<>();
 
+        resources.add(UserResource.class);
         resources.add(OpenApiResource.class);
-        resources.add(KahootResource.class);
         resources.add(SwaggerResource.class);
 
         return resources;

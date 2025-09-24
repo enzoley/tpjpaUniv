@@ -4,7 +4,7 @@
 - Comprendre les mécanismes de JPA
 - Réaliser une application en utilisant JPA en se plaçant dans un cadre classique de développement sans serveur d’application au départ. 
 
-# Sujet
+## Sujet
 Kahoot! est une plateforme d'apprentissage en ligne qui permet de créer et de jouer à des quiz interactifs. Elle est souvent utilisée dans des contextes éducatifs, comme des écoles, des universités, mais aussi dans des environnements professionnels pour des formations ou des sessions de team building. Voici comment Kahoot! fonctionne :
 - Création de Quiz : Les utilisateurs (enseignants, formateurs, etc.) peuvent créer des quiz,
 sondages, ou autres types d'activités interactives appelées « kahoots ».
@@ -23,11 +23,27 @@ backend d’une telle application.
 Un utilisateur souhaitant créer des quizz pourra aussi se créer un compte, se loguer et consulter la
 liste des quizzs, les réponses...
 
-# Utilisation
+## Utilisation
 1. Lancer le docker-compose
-2. Lancer JpaTest.java
+2. Lancer RestServer.java
+3. Tester avec Swagger UI : http://localhost:8060/api/index.html
 
-# Model
+### DTOs
+| Type | But | Exemple |
+|------|-----|---------|
+| **Request DTO** | Représente ce que le client envoie pour créer ou mettre à jour une ressource. | `UserCreateDto`, `UserUpdateDto` |
+| **Response DTO** | Représente ce que l’API renvoie au client. Contrôle les champs exposés. | `UserResponseDto` |
+
+### Endpoints REST
+| Action | Endpoint | Méthode HTTP | Request | Response |
+|--------|---------|-------------|--------|---------|
+| Créer un utilisateur | `/users` | POST | UserCreateDto | 201 Created + `UserResponseDto` |
+| Mettre à jour un utilisateur | `/users/{id}` | PUT | UserUpdateDto | 200 OK + `UserResponseDto` |
+| Récupérer un utilisateur | `/users/{id}` | GET | — | 200 OK + `UserResponseDto` |
+| Récupérer tous les utilisateurs | `/users` | GET | — | 200 OK + `List<UserResponseDto>` |
+| Supprimer un utilisateur | `/users/{id}` | DELETE | — | 204 No Content |
+
+## Model
 ```mermaid
 classDiagram
     class User {
@@ -91,6 +107,17 @@ classDiagram
     Quiz --|> Kahoot
     Sondage --|> Kahoot
 ```
-# Auteurs
+
+## Séparation des responsabilités (SoC)
+| Couche                                                        | Responsabilité |
+|---------------------------------------------------------------|----------------|
+| **Model / Entity** (`User`, ...)                              | Représentation de l’utilisateur dans la base de données, contient les champs persistés et les relations JPA. |
+| **Resource / Controller** (`UserResource`)                    | Gérer les requêtes HTTP, valider les inputs, gérer les codes de réponse REST et renvoyer les DTOs. |
+| **Service** (`UserService`)                                   | Logique métier liée à l’utilisateur (CRUD), orchestration des opérations. |
+| **DAO** (`UserDao`)                                           | Accès aux données, communication avec la base via JPA. |
+| **Mapper** (`UserMapper`)                                     | Conversion entre entités (`User`) et DTOs (`UserResponseDto`). |
+| **DTO** (`UserCreateDto`, `UserUpdateDto`, `UserResponseDto`) | Transfert de données entre l’API et le client, contrôle des champs exposés. |
+
+## Auteurs
 - [Enzo Leroyer](https://gitlab2.istic.univ-rennes1.fr/eleroyer)
 - [Arthur Morand](https://gitlab2.istic.univ-rennes1.fr/amorand)
