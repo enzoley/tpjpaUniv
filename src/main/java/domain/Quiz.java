@@ -2,10 +2,11 @@ package domain;
 
 import jakarta.persistence.*;
 
+import java.io.Serializable;
 import java.util.List;
 
 @Entity
-public class Quiz extends Kahoot{
+public class Quiz extends Kahoot implements Serializable {
 
     @ManyToMany(cascade = CascadeType.PERSIST)
     private List<QR> qrs;
