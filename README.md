@@ -35,13 +35,13 @@ liste des quizzs, les réponses...
 | **Response DTO** | Représente ce que l’API renvoie au client. Contrôle les champs exposés. | `UserResponseDto` |
 
 ### Endpoints REST
-| Action | Endpoint | Méthode HTTP | Request | Response |
-|--------|---------|-------------|--------|---------|
-| Créer un utilisateur | `/users` | POST | UserCreateDto | 201 Created + `UserResponseDto` |
-| Mettre à jour un utilisateur | `/users/{id}` | PUT | UserUpdateDto | 200 OK + `UserResponseDto` |
-| Récupérer un utilisateur | `/users/{id}` | GET | — | 200 OK + `UserResponseDto` |
+| Action | Endpoint | Méthode HTTP | Request | Response                         |
+|--------|---------|-------------|--------|----------------------------------|
+| Créer un utilisateur | `/users` | POST | UserCreateDto | 201 Created + `UserResponseDto`  |
+| Mettre à jour un utilisateur | `/users/{id}` | PUT | UserUpdateDto | 200 OK + `UserResponseDto`       |
+| Récupérer un utilisateur | `/users/{id}` | GET | — | 200 OK + `UserResponseDto`       |
 | Récupérer tous les utilisateurs | `/users` | GET | — | 200 OK + `List<UserResponseDto>` |
-| Supprimer un utilisateur | `/users/{id}` | DELETE | — | 204 No Content |
+| Supprimer un utilisateur | `/users/{id}` | DELETE | — | 200 OK                           |
 
 ## Model
 ```mermaid
