@@ -41,7 +41,7 @@ liste des quizzs, les réponses...
 | Mettre à jour un utilisateur | `/users/{id}` | PUT | UserUpdateDto | 200 OK + `UserResponseDto`       |
 | Récupérer un utilisateur | `/users/{id}` | GET | — | 200 OK + `UserResponseDto`       |
 | Récupérer tous les utilisateurs | `/users` | GET | — | 200 OK + `List<UserResponseDto>` |
-| Supprimer un utilisateur | `/users/{id}` | DELETE | — | 200 No Content                   |
+| Supprimer un utilisateur | `/users/{id}` | DELETE | — | 200 OK                           |
 
 ## Model
 ```mermaid
